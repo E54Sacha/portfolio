@@ -29,6 +29,12 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary["hero"] }) {
               {t.seeProjects}
             </a>
             <a
+              href={site.quizUrl}
+              className="rounded-full bg-paper px-7 py-3.5 font-display text-lg font-bold text-ink transition-transform hover:-translate-y-0.5"
+            >
+              {t.testKnowledge}
+            </a>
+            <a
               href={site.links.github}
               className="rounded-full border-2 border-paper/60 px-7 py-3.5 font-display text-lg font-bold hover:border-paper"
             >

@@ -26,6 +26,7 @@ const en = {
     intro:
       "I'm a CS student. For each project I pick a new area of computer science, from AI tooling to emulators, and build something real with it.",
     seeProjects: "See my projects",
+    testKnowledge: "Test your CS knowledge",
     githubProfile: "GitHub profile",
   },
   projects: {
@@ -132,6 +133,7 @@ const fr: Dictionary = {
     intro:
       "J’étudie l’informatique. Pour chaque projet, je choisis un nouveau domaine, des outils d’IA aux émulateurs, et je construis quelque chose de concret.",
     seeProjects: "Voir mes projets",
+    testKnowledge: "Testez vos connaissances en info",
     githubProfile: "Profil GitHub",
   },
   projects: {

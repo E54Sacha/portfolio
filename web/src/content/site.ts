@@ -7,6 +7,8 @@ export const site = {
   url: "https://portfolio-five-khaki-3lwpzpubw8.vercel.app",
   // The FastAPI back end on Render (public URL, not a secret).
   apiUrl: "https://portfolio-api-1lil.onrender.com",
+  /** Recall, the CS revision game (Project 3): linked from the hero */
+  quizUrl: "https://cs-quiz-app-delta.vercel.app",
   links: {
     github: "https://github.com/E54Sacha",
     repo: "https://github.com/E54Sacha/portfolio",

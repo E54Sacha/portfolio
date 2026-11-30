@@ -77,14 +77,22 @@ export const projects: Project[] = [
   },
   {
     number: 3,
-    title: { en: "CS revision game", fr: "Jeu de révision" },
+    title: { en: "Recall, a revision game", fr: "Recall, jeu de révision" },
     pitch: {
-      en: "A revision game for web and phone with spaced repetition, fed by the quizzes my tutor writes.",
-      fr: "Un jeu de révision pour le web et le téléphone, avec répétition espacée, alimenté par les quiz de mon tuteur.",
+      en: "A revision game for web and phone with spaced repetition, a daily challenge and a facts feed, fed by my tutor’s quizzes.",
+      fr: "Un jeu de révision pour le web et le téléphone, avec répétition espacée, défi du jour et fil d’anecdotes, alimenté par les quiz de mon tuteur.",
     },
-    status: "planned",
+    status: "live",
     color: "sunflower",
-    tech: ["Expo", "React Native", "TypeScript"],
+    tech: ["Expo", "React Native", "TypeScript", "Playwright"],
+    proof: [
+      { en: "369 questions, each fact-checked by an AI reviewer", fr: "369 questions, toutes vérifiées par un relecteur IA" },
+      { en: "Reviewer caught 4/4 planted errors", fr: "4 erreurs piégées sur 4 détectées" },
+    ],
+    links: [
+      { label: { en: "Play it", fr: "Jouer" }, href: "https://cs-quiz-app-delta.vercel.app" },
+      { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/cs-quiz-app" },
+    ],
   },
   {
     number: 4,
