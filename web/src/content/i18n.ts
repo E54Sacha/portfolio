@@ -23,13 +23,11 @@ const en = {
     theme: "Dark mode",
   },
   hero: {
-    who: "Sacha Lévi, third-year engineering student at EFREI Paris, with a maths and physics background",
+    who: "Sacha Lévi, engineering student at EFREI Paris",
     headline: "I build and ship real software.",
-    intro:
-      "From an AI toolkit that writes my lessons to a revision game on your phone: every project here is live, tested and open source.",
     shipped: "projects shipped",
     tests: "automated tests",
-    openSource: "all open source",
+    openSource: "open source",
     seeProjects: "See my work",
     downloadCv: "Download CV",
     testKnowledge: "Or test your CS knowledge",
@@ -130,13 +128,11 @@ const fr: Dictionary = {
     theme: "Mode sombre",
   },
   hero: {
-    who: "Sacha Lévi, élève ingénieur en 3e année à l’EFREI Paris, formé aux maths et à la physique",
+    who: "Sacha Lévi, élève ingénieur à l’EFREI Paris",
     headline: "Je conçois et je livre de vrais logiciels.",
-    intro:
-      "D’une boîte à outils IA qui écrit mes cours à un jeu de révision sur votre téléphone : chaque projet ici est en ligne, testé et open source.",
     shipped: "projets livrés",
     tests: "tests automatisés",
-    openSource: "tout en open source",
+    openSource: "open source",
     seeProjects: "Voir mes projets",
     downloadCv: "Télécharger le CV",
     testKnowledge: "Ou testez-vous en info",

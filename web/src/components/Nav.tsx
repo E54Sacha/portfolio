@@ -23,7 +23,7 @@ export function Nav({ lang, t, page = "home" }: { lang: Locale; t: Dictionary["n
 
   return (
     <header className="bg-ultra text-paper dark:bg-ultra-deep">
-      <nav aria-label={t.label} className="mx-auto flex max-w-page flex-wrap items-center gap-x-8 gap-y-3 px-5 py-5 sm:px-8">
+      <nav aria-label={t.label} className="mx-auto flex max-w-page flex-wrap items-center gap-x-8 gap-y-4 px-6 py-5 sm:px-8">
         <a href={home} className="mr-auto font-display text-xl font-extrabold tracking-tight">
           {site.name}
         </a>
@@ -49,7 +49,7 @@ export function Nav({ lang, t, page = "home" }: { lang: Locale; t: Dictionary["n
               download={q.download || undefined}
               aria-label={q.label}
               title={q.label}
-              className="grid h-9 w-9 place-items-center rounded-full hover:bg-paper/15"
+              className="hidden h-9 w-9 place-items-center rounded-full hover:bg-paper/15 sm:grid"
             >
               {q.icon}
             </a>
