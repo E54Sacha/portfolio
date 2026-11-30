@@ -9,6 +9,9 @@ export const site = {
   apiUrl: "https://portfolio-api-1lil.onrender.com",
   /** Recall, the CS revision game (Project 3): linked from the hero */
   quizUrl: "https://cs-quiz-app-delta.vercel.app",
+  // The proof line under the hero headline. Update the numbers when a project ships or gains tests
+  // (tests counted on 2026-11-30: toolkit 30, portfolio API 29, habit-tracker 36, Recall 44).
+  stats: { shipped: 4, tests: 139 },
   links: {
     github: "https://github.com/E54Sacha",
     repo: "https://github.com/E54Sacha/portfolio",

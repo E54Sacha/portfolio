@@ -25,6 +25,11 @@ export default {
         page: "72rem",
       },
       keyframes: {
+        // Like drop, without the rotation: for wrappers whose child handles its own tilt (hero tiles).
+        rise: {
+          "0%": { opacity: "0", transform: "translateY(-40px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
         drop: {
           "0%": { opacity: "0", transform: "translateY(-40px) rotate(var(--r))" },
           "100%": { opacity: "1", transform: "translateY(0) rotate(var(--r))" },
@@ -32,6 +37,7 @@ export default {
       },
       animation: {
         drop: "drop 600ms cubic-bezier(.2,.9,.3,1.2) both",
+        rise: "rise 600ms cubic-bezier(.2,.9,.3,1.2) both",
       },
     },
   },

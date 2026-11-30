@@ -15,7 +15,18 @@ export type Project = {
   /** 1-2 short facts that prove the project is real */
   proof?: Text[];
   links?: { label: Text; href: string }[];
+  /**
+   * Shown as a tile in the hero, in this order (1 first). Keep 3 or 4 of your most striking live projects;
+   * when a new project beats one of them, move the number to it.
+   */
+  featured?: number;
+  /** Where the hero tile leads, if not the live version (e.g. the code, for a tool you install) */
+  heroLink?: string;
 };
+
+/** The hero's projects: the featured ones, in their order. */
+export const featuredProjects = () =>
+  projects.filter((p) => p.featured !== undefined).sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
 
 export const projects: Project[] = [
   {
@@ -25,6 +36,8 @@ export const projects: Project[] = [
       en: "A Claude Code plugin that scopes my projects, teaches me what I build and ships my releases.",
       fr: "Un plugin Claude Code qui cadre mes projets, m’explique ce que je construis et publie mes versions.",
     },
+    featured: 3,
+    heroLink: "https://github.com/E54Sacha/claude-dev-toolkit",
     status: "live",
     color: "tangerine",
     tech: ["Claude Code", "Node.js", "JavaScript"],
@@ -63,6 +76,7 @@ export const projects: Project[] = [
       en: "A habit tracker with accounts, streaks and a one-click guest demo, deployed automatically once its tests pass.",
       fr: "Un suivi d’habitudes avec comptes, séries de jours et démo invité en un clic, déployé automatiquement quand les tests passent.",
     },
+    featured: 2,
     status: "live",
     color: "bubblegum",
     tech: ["Next.js", "FastAPI", "PostgreSQL", "Docker", "GitHub Actions"],
@@ -82,6 +96,7 @@ export const projects: Project[] = [
       en: "A revision game for web and phone with spaced repetition, a daily challenge and a facts feed, fed by my tutor’s quizzes.",
       fr: "Un jeu de révision pour le web et le téléphone, avec répétition espacée, défi du jour et fil d’anecdotes, alimenté par les quiz de mon tuteur.",
     },
+    featured: 1,
     status: "live",
     color: "sunflower",
     tech: ["Expo", "React Native", "TypeScript", "Playwright"],

@@ -1,15 +1,22 @@
 import type { Dictionary, Locale } from "@/content/i18n";
 import { site } from "@/content/site";
+import { CvIcon, GitHubIcon, LinkedInIcon } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 type Page = "home" | "built";
 
 export function Nav({ lang, t, page = "home" }: { lang: Locale; t: Dictionary["nav"]; page?: Page }) {
   const other: Locale = lang === "en" ? "fr" : "en";
+  const cv = site.cv[lang];
+  // CV, GitHub and LinkedIn on every page, as icons (labels for screen readers and on hover).
+  const quick = [
+    cv && { href: cv, label: t.cv, icon: <CvIcon />, download: true },
+    { href: site.links.github, label: t.github, icon: <GitHubIcon /> },
+    site.links.linkedin && { href: site.links.linkedin, label: t.linkedin, icon: <LinkedInIcon /> },
+  ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; download?: boolean }[];
   const home = `/${lang}`;
   const links = [
     { href: `${home}#projects`, label: t.projects },
-    { href: `${home}#about`, label: t.about },
     { href: `${home}/how-its-built`, label: t.built, current: page === "built" },
     { href: `${home}#contact`, label: t.contact },
   ];
@@ -34,7 +41,19 @@ export function Nav({ lang, t, page = "home" }: { lang: Locale; t: Dictionary["n
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {quick.map((q) => (
+            <a
+              key={q.href}
+              href={q.href}
+              download={q.download || undefined}
+              aria-label={q.label}
+              title={q.label}
+              className="grid h-9 w-9 place-items-center rounded-full hover:bg-paper/15"
+            >
+              {q.icon}
+            </a>
+          ))}
           <ThemeToggle label={t.theme} />
           <a
             href={page === "built" ? `/${other}/how-its-built` : `/${other}`}
