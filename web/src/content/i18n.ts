@@ -133,7 +133,7 @@ const fr: Dictionary = {
     intro:
       "J’étudie l’informatique. Pour chaque projet, je choisis un nouveau domaine, des outils d’IA aux émulateurs, et je construis quelque chose de concret.",
     seeProjects: "Voir mes projets",
-    testKnowledge: "Testez vos connaissances en info",
+    testKnowledge: "Testez-vous en info",
     githubProfile: "Profil GitHub",
   },
   projects: {
