@@ -29,8 +29,8 @@ export const projects: Project[] = [
     color: "tangerine",
     tech: ["Claude Code", "Node.js", "JavaScript"],
     proof: [
-      { en: "v0.4.0 released", fr: "v0.4.0 publiée" },
-      { en: "27 automated tests", fr: "27 tests automatisés" },
+      { en: "v0.5.0 released", fr: "v0.5.0 publiée" },
+      { en: "30 automated tests", fr: "30 tests automatisés" },
     ],
     links: [
       { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/claude-dev-toolkit" },
