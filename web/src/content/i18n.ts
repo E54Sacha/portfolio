@@ -24,7 +24,7 @@ const en = {
   },
   hero: {
     who: "Sacha Lévi, engineering student at EFREI Paris",
-    headline: "I build and ship real software.",
+    headline: "I learn computer science by building things.",
     shipped: "projects shipped",
     tests: "automated tests",
     openSource: "open source",
@@ -129,7 +129,7 @@ const fr: Dictionary = {
   },
   hero: {
     who: "Sacha Lévi, élève ingénieur à l’EFREI Paris",
-    headline: "Je conçois et je livre de vrais logiciels.",
+    headline: "J’apprends l’informatique en construisant des choses.",
     shipped: "projets livrés",
     tests: "tests automatisés",
     openSource: "open source",
