@@ -42,7 +42,7 @@ export const projects: Project[] = [
     color: "tangerine",
     tech: ["Claude Code", "Node.js", "JavaScript"],
     proof: [
-      { en: "v0.5.0 released", fr: "v0.5.0 publiée" },
+      { en: "v0.5.1 released", fr: "v0.5.1 publiée" },
       { en: "30 automated tests", fr: "30 tests automatisés" },
     ],
     links: [
