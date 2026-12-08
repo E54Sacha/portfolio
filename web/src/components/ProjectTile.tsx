@@ -1,7 +1,21 @@
 import type { Dictionary, Locale } from "@/content/i18n";
 import type { Project } from "@/content/projects";
+import { DemoVideo } from "./DemoVideo";
 import { PlayerEmbed } from "./PlayerEmbed";
 import { pad, tileBg, tileBorder } from "./tiles";
+
+/** Guide text with `backticks` around commands, shown as code. */
+function WithCode({ text }: { text: string }) {
+  return text.split("`").map((part, i) =>
+    i % 2 ? (
+      <code key={i} className="break-all rounded bg-ink/10 px-1 font-mono text-[0.9em]">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
 
 export function ProjectTile({ project, lang, t }: { project: Project; lang: Locale; t: Dictionary["projects"] }) {
   const done = project.status !== "planned";
@@ -30,6 +44,16 @@ export function ProjectTile({ project, lang, t }: { project: Project; lang: Loca
       <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight">{project.title[lang]}</h3>
       <p className="mt-2 leading-relaxed">{project.pitch[lang]}</p>
 
+      {project.demo && (
+        <DemoVideo
+          src={project.demo.src}
+          poster={project.demo.poster}
+          width={project.demo.width}
+          height={project.demo.height}
+          alt={project.demo.alt[lang]}
+        />
+      )}
+
       {project.player && (
         <PlayerEmbed
           src={project.player.src}
@@ -45,6 +69,30 @@ export function ProjectTile({ project, lang, t }: { project: Project; lang: Loca
             <li key={fact.en}>{fact[lang]}</li>
           ))}
         </ul>
+      )}
+
+      {project.guide && (
+        // A native fold-out: works without JavaScript, and keyboards and screen readers know how to open it.
+        <details className="group mt-5 rounded-2xl bg-paper/60 px-4 py-3">
+          <summary className="cursor-pointer list-none font-bold [&::-webkit-details-marker]:hidden">
+            <span aria-hidden className="mr-2 inline-block transition-transform group-open:rotate-90 motion-reduce:transition-none">
+              ▸
+            </span>
+            {t.howTo}
+          </summary>
+          <h4 className="mt-3 text-sm font-extrabold uppercase tracking-wide">{t.getIt}</h4>
+          <p className="mt-1 leading-relaxed">
+            <WithCode text={project.guide.get[lang]} />
+          </p>
+          <h4 className="mt-3 text-sm font-extrabold uppercase tracking-wide">{t.useIt}</h4>
+          <ol className="mt-1 list-decimal space-y-1 pl-5 leading-relaxed">
+            {project.guide.use.map((step) => (
+              <li key={step.en}>
+                <WithCode text={step[lang]} />
+              </li>
+            ))}
+          </ol>
+        </details>
       )}
 
       <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.techLabel}>

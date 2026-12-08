@@ -27,6 +27,10 @@ export type Project = {
    * in a frame, so the page stays fast for visitors who don't play.
    */
   player?: { src: string; poster: string; label: Text };
+  /** A short looping demo clip under the pitch (an .mp4 and its first frame as poster, both in public/projects/). */
+  demo?: { src: string; poster: string; width: number; height: number; alt: Text };
+  /** The "How to use it" fold-out: how to get the project, then 2-4 steps. Wrap commands in `backticks`. */
+  guide?: { get: Text; use: Text[] };
 };
 
 /** The hero's projects: the featured ones, in their order. */
@@ -54,6 +58,26 @@ export const projects: Project[] = [
       { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/claude-dev-toolkit" },
       { label: { en: "Lessons it wrote", fr: "Les cours qu’il a écrits" }, href: "https://e54sacha.github.io/lessons/" },
     ],
+    guide: {
+      get: {
+        en: "In Claude Code, run `/plugin marketplace add E54Sacha/claude-dev-toolkit`, then `/plugin install claude-dev-toolkit@claude-dev-toolkit`, and restart.",
+        fr: "Dans Claude Code, lancez `/plugin marketplace add E54Sacha/claude-dev-toolkit`, puis `/plugin install claude-dev-toolkit@claude-dev-toolkit`, et redémarrez.",
+      },
+      use: [
+        {
+          en: "Describe an idea (“I want to build a habit tracker”): it asks you questions and writes a REQUIREMENTS.md.",
+          fr: "Décrivez une idée (« je veux faire un suivi d’habitudes ») : il vous pose des questions et écrit un REQUIREMENTS.md.",
+        },
+        {
+          en: "Ask “explain this file” or “teach me recursion”: the tutor writes a lesson and a quiz (run `/claude-dev-toolkit:setup-lessons` once first).",
+          fr: "Demandez « explique ce fichier » ou « apprends-moi la récursivité » : le tuteur écrit un cours et un quiz (lancez `/claude-dev-toolkit:setup-lessons` une fois avant).",
+        },
+        {
+          en: "Type `/release` when a project is ready to ship.",
+          fr: "Tapez `/release` quand un projet est prêt à être publié.",
+        },
+      ],
+    },
   },
   {
     number: 1,
@@ -73,6 +97,30 @@ export const projects: Project[] = [
       { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/portfolio" },
       { label: { en: "How it’s built", fr: "Coulisses du site" }, href: "/how-its-built" },
     ],
+    demo: {
+      src: "/projects/portfolio.mp4",
+      poster: "/projects/portfolio.webp",
+      width: 720,
+      height: 450,
+      alt: { en: "A tour of this portfolio", fr: "Une visite de ce portfolio" },
+    },
+    guide: {
+      get: { en: "You’re on it.", fr: "Vous êtes dessus." },
+      use: [
+        {
+          en: "Open a project’s links to try it or read its code.",
+          fr: "Ouvrez les liens d’un projet pour l’essayer ou lire son code.",
+        },
+        {
+          en: "Switch the language or dark mode from the menu.",
+          fr: "Changez de langue ou passez en mode sombre depuis le menu.",
+        },
+        {
+          en: "Send me a message from the contact form; it can take a minute if the server is waking up.",
+          fr: "Envoyez-moi un message avec le formulaire de contact ; cela peut prendre une minute si le serveur se réveille.",
+        },
+      ],
+    },
   },
   {
     number: 2,
@@ -93,6 +141,33 @@ export const projects: Project[] = [
       { label: { en: "Try the live demo", fr: "Essayer la démo" }, href: "https://habit-tracker-zeta-sooty.vercel.app" },
       { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/habit-tracker" },
     ],
+    demo: {
+      src: "/projects/habit-tracker.mp4",
+      poster: "/projects/habit-tracker.webp",
+      width: 720,
+      height: 496,
+      alt: {
+        en: "Ticking habits in the habit tracker and watching the streaks grow",
+        fr: "Des habitudes cochées dans le suivi d’habitudes, et les séries qui grandissent",
+      },
+    },
+    guide: {
+      get: { en: "Open the live demo: nothing to install.", fr: "Ouvrez la démo : rien à installer." },
+      use: [
+        {
+          en: "Click “Try it as a guest”: you get your own account with six weeks of example history, deleted after 24 hours.",
+          fr: "Cliquez sur « Try it as a guest » : vous avez votre propre compte avec six semaines d’historique d’exemple, supprimé après 24 heures.",
+        },
+        {
+          en: "Tick a habit for today and watch its streak go up.",
+          fr: "Cochez une habitude pour aujourd’hui et regardez sa série augmenter.",
+        },
+        {
+          en: "Add, rename or delete habits, and check the 8-week calendar.",
+          fr: "Ajoutez, renommez ou supprimez des habitudes, et consultez le calendrier des 8 dernières semaines.",
+        },
+      ],
+    },
   },
   {
     number: 3,
@@ -113,6 +188,36 @@ export const projects: Project[] = [
       { label: { en: "Play it", fr: "Jouer" }, href: "https://cs-quiz-app-delta.vercel.app" },
       { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/cs-quiz-app" },
     ],
+    demo: {
+      src: "/projects/recall.mp4",
+      poster: "/projects/recall.webp",
+      width: 358,
+      height: 706,
+      alt: {
+        en: "Recall on a phone: the daily challenge, the facts feed and the progress tab",
+        fr: "Recall sur un téléphone : le défi du jour, le fil d’anecdotes et l’onglet de progression",
+      },
+    },
+    guide: {
+      get: {
+        en: "Click “Play it”. It works in a phone browser too.",
+        fr: "Cliquez sur « Jouer ». Ça marche aussi dans le navigateur d’un téléphone.",
+      },
+      use: [
+        {
+          en: "Do the daily challenge: the same 10 questions all day, with bonus XP.",
+          fr: "Faites le défi du jour : les mêmes 10 questions toute la journée, avec de l’XP en bonus.",
+        },
+        {
+          en: "Pick a subject and answer; what you miss comes back in “Review today”.",
+          fr: "Choisissez une matière et répondez ; ce que vous ratez revient dans « Review today ».",
+        },
+        {
+          en: "Scroll the “Did you know?” feed and tap “Quiz me on this” on a card.",
+          fr: "Faites défiler le fil « Did you know? » et touchez « Quiz me on this » sur une carte.",
+        },
+      ],
+    },
   },
   {
     number: 4,
@@ -142,6 +247,23 @@ export const projects: Project[] = [
       poster: "/projects/chip8-br8kout.webp",
       label: { en: "Play it here", fr: "Jouer ici" },
     },
+    guide: {
+      get: {
+        en: "Click “Play it here” above, or open the full version.",
+        fr: "Cliquez sur « Jouer ici » plus haut, ou ouvrez la version complète.",
+      },
+      use: [
+        { en: "Pick a game from the list.", fr: "Choisissez un jeu dans la liste." },
+        {
+          en: "Play with the keys 1–4, Q–R, A–F and Z–V (they form the 16-key pad), or the on-screen pad on a phone.",
+          fr: "Jouez avec les touches 1–4, Q–R, A–F et Z–V (elles forment le pavé de 16 touches), ou le pavé à l’écran sur un téléphone.",
+        },
+        {
+          en: "Press P to pause, then N to step one instruction at a time and watch the registers change.",
+          fr: "Appuyez sur P pour mettre en pause, puis sur N pour avancer d’une instruction à la fois et voir les registres changer.",
+        },
+      ],
+    },
   },
   {
     number: 5,
@@ -164,5 +286,35 @@ export const projects: Project[] = [
         href: "https://github.com/E54Sacha/puffcap-fabric/releases/tag/v1.0.0",
       },
     ],
+    demo: {
+      src: "/projects/puffcap.mp4",
+      poster: "/projects/puffcap.webp",
+      width: 640,
+      height: 360,
+      alt: {
+        en: "Puffcaps hopping in a dark forest; one is hit and puffs spores",
+        fr: "Des Puffcaps qui sautillent dans une forêt sombre ; l’un est frappé et lâche des spores",
+      },
+    },
+    guide: {
+      get: {
+        en: "Install Fabric Loader for Minecraft 26.3, then put Fabric API and the Puffcap jar (Download v1.0.0) in your `mods` folder.",
+        fr: "Installez Fabric Loader pour Minecraft 26.3, puis mettez Fabric API et le fichier jar de Puffcap (Télécharger la v1.0.0) dans votre dossier `mods`.",
+      },
+      use: [
+        {
+          en: "Start the game with the Fabric profile and go to a dark forest: Puffcaps hop around there in 16 colours.",
+          fr: "Lancez le jeu avec le profil Fabric et allez dans une forêt sombre : les Puffcaps y sautillent, en 16 couleurs.",
+        },
+        {
+          en: "Defeat one to get spore caps of its colour, then craft glowing blocks, lanterns, a stew or a Spore Bomb.",
+          fr: "Battez-en un pour obtenir des chapeaux de sa couleur, puis fabriquez des blocs lumineux, des lanternes, un ragoût ou une bombe à spores.",
+        },
+        {
+          en: "Throw a Spore Bomb near mobs to make them glow through walls.",
+          fr: "Lancez une bombe à spores près des monstres pour les faire briller à travers les murs.",
+        },
+      ],
+    },
   },
 ];

@@ -44,6 +44,9 @@ const en = {
     projectLabel: "Project",
     techLabel: "Technologies",
     status: { live: "Released", building: "Building now", planned: "Coming soon" },
+    howTo: "How to use it",
+    getIt: "Get it",
+    useIt: "Use it",
   },
   built: {
     metaTitle: "How this site is built",
@@ -149,6 +152,9 @@ const fr: Dictionary = {
     projectLabel: "Projet",
     techLabel: "Technologies",
     status: { live: "Publié", building: "En cours", planned: "Bientôt" },
+    howTo: "Comment l’utiliser",
+    getIt: "Pour l’avoir",
+    useIt: "Pour l’utiliser",
   },
   built: {
     metaTitle: "Comment ce site est construit",
