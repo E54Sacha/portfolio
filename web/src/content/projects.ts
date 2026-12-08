@@ -143,4 +143,26 @@ export const projects: Project[] = [
       label: { en: "Play it here", fr: "Jouer ici" },
     },
   },
+  {
+    number: 5,
+    title: { en: "Puffcap, a Minecraft mod", fr: "Puffcap, un mod Minecraft" },
+    pitch: {
+      en: "A Minecraft mod that adds a walking mushroom in 16 colours, with my own 3D model, glowing blocks and a bomb that makes mobs glow.",
+      fr: "Un mod Minecraft qui ajoute un champignon qui marche, en 16 couleurs, avec mon propre modèle 3D, des blocs lumineux et une bombe qui fait briller les monstres.",
+    },
+    status: "live",
+    color: "mint",
+    tech: ["Java", "Fabric", "Gradle", "Blockbench", "GitHub Actions"],
+    proof: [
+      { en: "v1.0.0 released", fr: "v1.0.0 publiée" },
+      { en: "8 game tests in CI, every recipe in 16 colours", fr: "8 tests en jeu en CI, chaque recette en 16 couleurs" },
+    ],
+    links: [
+      { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/puffcap-fabric" },
+      {
+        label: { en: "Download v1.0.0", fr: "Télécharger la v1.0.0" },
+        href: "https://github.com/E54Sacha/puffcap-fabric/releases/tag/v1.0.0",
+      },
+    ],
+  },
 ];
