@@ -10,8 +10,8 @@ export const site = {
   /** Recall, the CS revision game (Project 3): linked from the hero */
   quizUrl: "https://cs-quiz-app-delta.vercel.app",
   // The proof line under the hero headline. Update the numbers when a project ships or gains tests
-  // (tests counted on 2026-11-30: toolkit 30, portfolio API 29, habit-tracker 36, Recall 44).
-  stats: { shipped: 4, tests: 139 },
+  // (tests counted on 2026-12-08: toolkit 30, portfolio API 29, habit-tracker 36, Recall 44, CHIP-8 139).
+  stats: { shipped: 5, tests: 278 },
   links: {
     github: "https://github.com/E54Sacha",
     repo: "https://github.com/E54Sacha/portfolio",

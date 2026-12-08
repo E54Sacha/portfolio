@@ -22,6 +22,11 @@ export type Project = {
   featured?: number;
   /** Where the hero tile leads, if not the live version (e.g. the code, for a tool you install) */
   heroLink?: string;
+  /**
+   * A playable version inside the card. Shows `poster` (a file in public/) until clicked, then loads `src`
+   * in a frame, so the page stays fast for visitors who don't play.
+   */
+  player?: { src: string; poster: string; label: Text };
 };
 
 /** The hero's projects: the featured ones, in their order. */
@@ -113,11 +118,29 @@ export const projects: Project[] = [
     number: 4,
     title: { en: "CHIP-8 emulator", fr: "Émulateur CHIP-8" },
     pitch: {
-      en: "A CPU emulator that runs games from the 1970s in your browser.",
-      fr: "Un émulateur de processeur qui fait tourner des jeux des années 1970 dans le navigateur.",
+      en: "A CPU emulator that runs 1970s games in your browser, shows the processor at work as you play, and lets Claude debug it.",
+      fr: "Un émulateur de processeur qui fait tourner des jeux des années 1970 dans le navigateur, montre le processeur au travail pendant la partie et se laisse déboguer par Claude.",
     },
-    status: "planned",
+    featured: 4,
+    status: "live",
     color: "lilac",
-    tech: ["TypeScript", "Canvas"],
+    tech: ["TypeScript", "Canvas", "MCP", "Vitest"],
+    proof: [
+      { en: "139 automated tests, every test ROM passes", fr: "139 tests automatisés, toutes les ROM de test passent" },
+      { en: "Claude found a planted bug in 101 s", fr: "Claude a trouvé un bug caché en 101 s" },
+    ],
+    links: [
+      { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/chip8-emulator" },
+      { label: { en: "Full version", fr: "Version complète" }, href: "https://chip8-emulator-one.vercel.app" },
+      {
+        label: { en: "How Claude debugged it", fr: "Comment Claude l’a débogué" },
+        href: "https://github.com/E54Sacha/chip8-emulator/blob/main/docs/bug-hunt.md",
+      },
+    ],
+    player: {
+      src: "https://chip8-emulator-one.vercel.app/?embed",
+      poster: "/projects/chip8-br8kout.webp",
+      label: { en: "Play it here", fr: "Jouer ici" },
+    },
   },
 ];

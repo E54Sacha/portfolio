@@ -1,5 +1,6 @@
 import type { Dictionary, Locale } from "@/content/i18n";
 import type { Project } from "@/content/projects";
+import { PlayerEmbed } from "./PlayerEmbed";
 import { pad, tileBg, tileBorder } from "./tiles";
 
 export function ProjectTile({ project, lang, t }: { project: Project; lang: Locale; t: Dictionary["projects"] }) {
@@ -28,6 +29,15 @@ export function ProjectTile({ project, lang, t }: { project: Project; lang: Loca
 
       <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight">{project.title[lang]}</h3>
       <p className="mt-2 leading-relaxed">{project.pitch[lang]}</p>
+
+      {project.player && (
+        <PlayerEmbed
+          src={project.player.src}
+          poster={project.player.poster}
+          label={project.player.label[lang]}
+          title={project.title[lang]}
+        />
+      )}
 
       {project.proof && (
         <ul className="mt-4 space-y-1 font-bold">
