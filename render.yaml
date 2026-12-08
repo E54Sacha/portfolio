@@ -20,3 +20,8 @@ services:
       - key: CONTACT_TO
         sync: false # the address you signed up to Resend with; messages arrive there
       # SMTP_USER + SMTP_PASSWORD (Gmail app password) also work, but only on a paid plan; Resend wins if both are set
+      # Magnet game playtest runs: stored in Neon Postgres (Render's free disk is wiped on restart).
+      - key: DATABASE_URL
+        sync: false # neon.tech > project > Connection string (postgresql://...?sslmode=require)
+      - key: RUNS_TOKEN
+        sync: false # long random string; needed to download the runs (GET /runs)

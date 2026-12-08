@@ -1,4 +1,4 @@
-"""Portfolio API: one endpoint that receives the contact form and emails it to me."""
+"""Portfolio API: the contact form (emailed to me) and the magnet game's playtest runs (see runs.py)."""
 
 import ipaddress
 import logging
@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
-from app import mailer
+from app import mailer, runs
 
 log = logging.getLogger("portfolio-api")
 
@@ -26,9 +26,12 @@ app = FastAPI(title="Portfolio API", docs_url=None, redoc_url=None, openapi_url=
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()],
+    # The game is played on itch.io, inside an iframe served from a *.itch.zone domain, and locally.
+    allow_origin_regex=r"https://([a-z0-9-]+\.)*itch\.zone|http://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_methods=["POST"],
     allow_headers=["Content-Type"],
 )
+app.include_router(runs.router)
 
 
 class ContactMessage(BaseModel):
@@ -150,7 +153,7 @@ def rate_limited(key: str, now: float | None = None) -> bool:
 @app.get("/health")
 def health() -> dict:
     """Used by Render, and by the site to wake the server up before a message is sent."""
-    return {"status": "ok", "email": mailer.method() or "not configured"}
+    return {"status": "ok", "email": mailer.method() or "not configured", "runs": runs.storage()}
 
 
 @app.post("/contact", status_code=202)
