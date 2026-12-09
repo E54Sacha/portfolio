@@ -130,13 +130,26 @@ def test_download_pages(monkeypatch):
     assert [r["level"] for r in second["runs"]] == [3] and second["next_after"] is None
 
 
-def test_itch_io_iframe_origin_is_allowed():
+def test_runs_from_itch_io_are_saved_without_cors_permission():
+    """The game never reads the reply, so the itch.io origin gets no CORS header, and the run still counts."""
     r = client.post("/runs", content=json.dumps(GOOD),
                     headers={"Content-Type": "text/plain", "Origin": "https://html-classic.itch.zone"})
-    assert r.headers.get("access-control-allow-origin") == "https://html-classic.itch.zone"
-    other = client.post("/runs", content=json.dumps(GOOD),
-                        headers={"Content-Type": "text/plain", "Origin": "https://evil.example"})
-    assert "access-control-allow-origin" not in other.headers
+    assert r.status_code == 201
+    assert "access-control-allow-origin" not in r.headers
+    assert len(download().json()["runs"]) == 1
+
+
+def test_contact_form_cors_stays_limited_to_the_site():
+    r = client.options("/contact", headers={"Origin": "https://html-classic.itch.zone",
+                                            "Access-Control-Request-Method": "POST"})
+    assert "access-control-allow-origin" not in r.headers
+
+
+def test_rate_limit_is_checked_before_reading_the_body():
+    for _ in range(runs.RATE_LIMIT):
+        runs.allow("testclient", now=None)
+    padded = client.post("/runs", content="x" * (runs.MAX_BODY + 1), headers={"Content-Type": "text/plain"})
+    assert padded.status_code == 429
 
 
 @pytest.mark.parametrize(

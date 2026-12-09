@@ -26,8 +26,8 @@ app = FastAPI(title="Portfolio API", docs_url=None, redoc_url=None, openapi_url=
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()],
-    # The game is played on itch.io, inside an iframe served from a *.itch.zone domain, and locally.
-    allow_origin_regex=r"https://([a-z0-9-]+\.)*itch\.zone|http://(localhost|127\.0\.0\.1)(:\d+)?",
+    # No itch.io origin here: the game posts runs as text/plain "simple" requests and never reads the
+    # reply, so it needs no CORS permission, and the contact form stays limited to the portfolio site.
     allow_methods=["POST"],
     allow_headers=["Content-Type"],
 )

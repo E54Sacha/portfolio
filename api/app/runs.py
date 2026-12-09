@@ -155,15 +155,21 @@ async def post_run(request: Request) -> dict:
     preflight, and navigator.sendBeacon can send it when the page is closed."""
     from app.main import client_ip, visitor_key  # here, not at the top: main imports this module
 
-    body = await request.body()
-    if len(body) > MAX_BODY:
-        raise HTTPException(status_code=413, detail="Run too large.")
-    try:
-        run = Run.model_validate_json(body)
-    except ValidationError as exc:
-        raise HTTPException(status_code=422, detail=exc.errors(include_url=False, include_context=False, include_input=False))
+    # Rate limit first, then read at most MAX_BODY bytes: a huge or endless body is cut off early.
     if not allow(visitor_key(client_ip(request))):
         raise HTTPException(status_code=429, detail="Too many runs.")
+    length = request.headers.get("content-length", "")
+    if length.isdigit() and int(length) > MAX_BODY:
+        raise HTTPException(status_code=413, detail="Run too large.")
+    body = bytearray()
+    async for chunk in request.stream():
+        body.extend(chunk)
+        if len(body) > MAX_BODY:
+            raise HTTPException(status_code=413, detail="Run too large.")
+    try:
+        run = Run.model_validate_json(bytes(body))
+    except ValidationError as exc:
+        raise HTTPException(status_code=422, detail=exc.errors(include_url=False, include_context=False, include_input=False))
 
     with engine().begin() as conn:
         conn.execute(insert(runs_table).values(
