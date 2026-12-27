@@ -317,4 +317,42 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    number: 6,
+    title: { en: "Polarity, a Unity game", fr: "Polarity, un jeu Unity" },
+    pitch: {
+      en: "A browser game where you can’t jump: flip your magnetic colour to get pulled, pushed and launched across 5 levels, balanced with data from real players.",
+      fr: "Un jeu dans le navigateur où l’on ne peut pas sauter : changez de couleur magnétique pour être attiré, repoussé et propulsé à travers 5 niveaux, équilibrés grâce aux données de vrais joueurs.",
+    },
+    status: "building",
+    color: "bubblegum",
+    tech: ["Unity", "C#", "WebGL", "FastAPI"],
+    proof: [
+      {
+        en: "20 play-mode tests replay a solution for every level",
+        fr: "20 tests en jeu rejouent une solution pour chaque niveau",
+      },
+      { en: "In playtest with friends", fr: "En test auprès d’amis" },
+    ],
+    links: [{ label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/unity-game" }],
+    player: {
+      src: "/games/polarity/embed.html",
+      poster: "/projects/polarity.webp",
+      label: { en: "Play it here", fr: "Jouer ici" },
+    },
+    guide: {
+      get: { en: "Click “Play it here” above: nothing to install.", fr: "Cliquez sur « Jouer ici » plus haut : rien à installer." },
+      use: [
+        {
+          en: "Roll with the arrows or A/D, and press Space or click to flip between red and blue.",
+          fr: "Roulez avec les flèches ou A/D, et appuyez sur Espace ou cliquez pour passer du rouge au bleu.",
+        },
+        {
+          en: "Red and blue pull together, matching colours push apart: hang from bars, bounce off pads, reach the goal.",
+          fr: "Le rouge et le bleu s’attirent, deux couleurs identiques se repoussent : accrochez-vous aux barres, rebondissez sur les plots, atteignez l’arrivée.",
+        },
+        { en: "Press R to restart a level instantly.", fr: "Appuyez sur R pour recommencer un niveau tout de suite." },
+      ],
+    },
+  },
 ];
