@@ -1,4 +1,4 @@
-// All interface text, in English and French. Add a language = add a dictionary here.
+// All interface text, in English and French. Add a language = add a dictionary here (and in dashboard.ts).
 export const locales = ["en", "fr"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
@@ -13,6 +13,7 @@ const en = {
   nav: {
     label: "Main",
     projects: "Projects",
+    dashboard: "Live data",
     built: "How it’s built",
     contact: "Contact",
     github: "GitHub",
@@ -121,6 +122,7 @@ const fr: Dictionary = {
   nav: {
     label: "Principal",
     projects: "Projets",
+    dashboard: "En chiffres",
     built: "Coulisses du site",
     contact: "Contact",
     github: "GitHub",

@@ -3,7 +3,8 @@ import { site } from "@/content/site";
 import { CvIcon, GitHubIcon, LinkedInIcon } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
-type Page = "home" | "built";
+const paths = { home: "", built: "/how-its-built", dashboard: "/dashboard" };
+type Page = keyof typeof paths;
 
 export function Nav({ lang, t, page = "home" }: { lang: Locale; t: Dictionary["nav"]; page?: Page }) {
   const other: Locale = lang === "en" ? "fr" : "en";
@@ -17,7 +18,8 @@ export function Nav({ lang, t, page = "home" }: { lang: Locale; t: Dictionary["n
   const home = `/${lang}`;
   const links = [
     { href: `${home}#projects`, label: t.projects },
-    { href: `${home}/how-its-built`, label: t.built, current: page === "built" },
+    { href: home + paths.dashboard, label: t.dashboard, current: page === "dashboard" },
+    { href: home + paths.built, label: t.built, current: page === "built" },
     { href: `${home}#contact`, label: t.contact },
   ];
 
@@ -28,7 +30,7 @@ export function Nav({ lang, t, page = "home" }: { lang: Locale; t: Dictionary["n
           {site.name}
         </a>
         {/* On phones the links take their own row, below the name and the buttons. */}
-        <ul className="order-last flex w-full gap-5 overflow-x-auto whitespace-nowrap text-base md:order-none md:w-auto md:gap-7">
+        <ul className="order-last flex w-full gap-4 overflow-x-auto whitespace-nowrap text-sm sm:gap-5 sm:text-base md:order-none md:w-auto md:gap-7">
           {links.map((l) => (
             <li key={l.href}>
               <a
@@ -56,7 +58,7 @@ export function Nav({ lang, t, page = "home" }: { lang: Locale; t: Dictionary["n
           ))}
           <ThemeToggle label={t.theme} />
           <a
-            href={page === "built" ? `/${other}/how-its-built` : `/${other}`}
+            href={`/${other}${paths[page]}`}
             hrefLang={other}
             lang={other}
             aria-label={t.switchLabel}

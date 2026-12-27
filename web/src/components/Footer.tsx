@@ -11,6 +11,11 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
         </span>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           <li>
+            <a href={`${home}/dashboard`} className="underline underline-offset-4">
+              {t.dashboard}
+            </a>
+          </li>
+          <li>
             <a href={`${home}/how-its-built`} className="underline underline-offset-4">
               {t.built}
             </a>

@@ -6,7 +6,14 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Chart colours: each pair stays distinct for colour-blind readers, and visible on its card's background. */
+  html {
+    --chart-1: #2e2bff;
+    --chart-2: #f0600f;
+  }
   html.dark {
+    --chart-1: #8583ff;
+    --chart-2: #e85e14;
     color-scheme: dark; /* dark scrollbars and form controls */
   }
   body {
