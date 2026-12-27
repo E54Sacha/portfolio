@@ -14,6 +14,7 @@ export type Week = { week: string; visits: number; days: number; change: number 
 export type Level = { level: number; players: number; finishers: number; pct: number | null };
 export type Metrics = {
   updatedAt: string; // ISO time of the last successful save
+  collected: number; // rows in the database
   market: MarketDay[];
   weeks: Week[];
   clones: { project: string; clones: number }[];
@@ -26,7 +27,8 @@ async function readMetrics(url: string): Promise<Metrics> {
   const sql = neon(url);
   // Days are read as text: turned into JavaScript dates, they could shift by one with the server's time zone.
   const [updated, market, weeks, clones, since, levels, downloads] = await Promise.all([
-    sql`SELECT max(finished_at) AS at FROM source_runs WHERE status = 'ok'`,
+    sql`SELECT max(finished_at) AS at, (SELECT count(*)::int FROM measurements) AS collected
+        FROM source_runs WHERE status = 'ok'`,
     sql`SELECT day::text AS day,
                max(value) FILTER (WHERE metric = 'internships')              AS internships,
                max(value) FILTER (WHERE metric = 'apprenticeships')          AS apprenticeships,
@@ -46,6 +48,7 @@ async function readMetrics(url: string): Promise<Metrics> {
   if (!updated[0].at) throw new Error("The metrics database is empty");
   return {
     updatedAt: new Date(updated[0].at).toISOString(),
+    collected: updated[0].collected,
     market: market as MarketDay[],
     weeks: weeks as Week[],
     clones: clones as Metrics["clones"],

@@ -35,8 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 /** "27 December 2026, 10:08", in Paris whatever the server's time zone. */
 function parisTime(iso: string, lang: Locale): string {
   const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Paris", hourCycle: "h23",
-    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
+    timeZone: "Europe/Paris",
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
   }).formatToParts(new Date(iso));
   const get = (type: string) => parts.find((p) => p.type === type)!.value;
   return `${longDay(`${get("year")}-${get("month")}-${get("day")}`, lang)}, ${get("hour")}:${get("minute")}`;
@@ -92,7 +97,10 @@ function Market({ market, t, lang }: { market: MarketDay[]; t: DashboardText; la
   const last = market[market.length - 1];
   const charts = [
     { title: m.offers, points: market.map((d) => ({ day: d.day, values: [d.internships, d.apprenticeships] })) },
-    { title: m.companies, points: market.map((d) => ({ day: d.day, values: [d.internshipCompanies, d.apprenticeshipCompanies] })) },
+    {
+      title: m.companies,
+      points: market.map((d) => ({ day: d.day, values: [d.internshipCompanies, d.apprenticeshipCompanies] })),
+    },
   ];
   const changes = marketChanges.filter((c) => c.from > market[0].day && c.from <= last.day);
 
@@ -209,11 +217,13 @@ function Projects({ metrics, t, lang }: { metrics: Metrics; t: DashboardText; la
               title={t.table}
               caption={p.visits}
               head={[p.week, p.project, p.visits]}
-              rows={[...weeks].reverse().flatMap((w) =>
-                w.repos.length
-                  ? w.repos.map((r) => [shortDay(w.week, lang), r.name, formatNumber(r.visits, lang)])
-                  : [[shortDay(w.week, lang), p.noVisits, "0"]],
-              )}
+              rows={[...weeks]
+                .reverse()
+                .flatMap((w) =>
+                  w.repos.length
+                    ? w.repos.map((r) => [shortDay(w.week, lang), r.name, formatNumber(r.visits, lang)])
+                    : [[shortDay(w.week, lang), p.noVisits, "0"]],
+                )}
             />
           </Card>
 
@@ -222,7 +232,7 @@ function Projects({ metrics, t, lang }: { metrics: Metrics; t: DashboardText; la
               <>
                 <p className="text-lg">{p.noPlayers}</p>
                 <a
-                  href={`/${lang}#projects`}
+                  href={`/${lang}#project-6`}
                   className="mt-4 inline-block rounded-full bg-ink px-5 py-2.5 font-bold text-paper dark:bg-paper dark:text-ink"
                 >
                   {p.play}
@@ -253,26 +263,27 @@ function Projects({ metrics, t, lang }: { metrics: Metrics; t: DashboardText; la
           </Card>
         </div>
 
-        {downloads.length > 0 ? (
-          <Card title={p.downloads} source={`${t.source} ${p.downloadsSource}`}>
-            <p className="mb-4">
-              {p.total} <strong>{formatNumber(downloads[downloads.length - 1].total, lang)}</strong>
-            </p>
-            <Columns
-              lang={lang}
-              label={p.downloads}
-              color={BLUE}
-              columns={downloads.map((d) => ({ key: d.week, label: shortDay(d.week, lang), value: d.downloads }))}
-            />
-            <Numbers
-              title={t.table}
-              caption={p.downloads}
-              head={[p.week, p.downloads]}
-              rows={[...downloads].reverse().map((d) => [shortDay(d.week, lang), formatNumber(d.downloads, lang)])}
-            />
-          </Card>
-        ) : (
-          metrics.clones.length > 0 && (
+        <div className="grid gap-6">
+          {downloads.length > 0 && (
+            <Card title={p.downloads} source={`${t.source} ${p.downloadsSource}`}>
+              <p className="mb-4">
+                {p.total} <strong>{formatNumber(downloads[downloads.length - 1].total, lang)}</strong>
+              </p>
+              <Columns
+                lang={lang}
+                label={p.downloads}
+                color={BLUE}
+                columns={downloads.map((d) => ({ key: d.week, label: shortDay(d.week, lang), value: d.downloads }))}
+              />
+              <Numbers
+                title={t.table}
+                caption={p.downloads}
+                head={[p.week, p.downloads]}
+                rows={[...downloads].reverse().map((d) => [shortDay(d.week, lang), formatNumber(d.downloads, lang)])}
+              />
+            </Card>
+          )}
+          {metrics.clones.length > 0 && (
             <Card title={p.clones} source={`${t.source} ${p.clonesSource}`}>
               {metrics.clonesSince && <p className="mb-5 leading-relaxed">{p.clonesNote(longDay(metrics.clonesSince, lang))}</p>}
               <Bars
@@ -282,8 +293,8 @@ function Projects({ metrics, t, lang }: { metrics: Metrics; t: DashboardText; la
                 bars={metrics.clones.map((c) => ({ name: c.project, value: c.clones }))}
               />
             </Card>
-          )
-        )}
+          )}
+        </div>
       </div>
     </section>
   );

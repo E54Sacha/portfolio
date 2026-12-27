@@ -2,6 +2,7 @@
 import type { Locale } from "./i18n";
 
 export type ProjectStatus = "live" | "building" | "planned";
+export type LiveFact = "collected" | "players" | "downloads"; // written in lib/live-facts.ts
 type Text = Record<Locale, string>;
 
 export type Project = {
@@ -14,6 +15,8 @@ export type Project = {
   tech: string[];
   /** 1-2 short facts that prove the project is real */
   proof?: Text[];
+  /** One more fact, that updates by itself from the metrics database (hidden while there's nothing to say) */
+  live?: LiveFact;
   links?: { label: Text; href: string }[];
   /**
    * Shown as a tile in the hero, in this order (1 first). Keep 3 or 4 of your most striking live projects;
@@ -279,6 +282,7 @@ export const projects: Project[] = [
       { en: "v1.0.0 released", fr: "v1.0.0 publiée" },
       { en: "8 game tests in CI, every recipe in 16 colours", fr: "8 tests en jeu en CI, chaque recette en 16 couleurs" },
     ],
+    live: "downloads",
     links: [
       { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/puffcap-fabric" },
       {
@@ -334,6 +338,7 @@ export const projects: Project[] = [
       },
       { en: "Open playtest: play it to help", fr: "Test ouvert : jouez pour aider" },
     ],
+    live: "players",
     links: [{ label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/polarity-game" }],
     player: {
       src: "/games/polarity/embed.html",
@@ -352,6 +357,50 @@ export const projects: Project[] = [
           fr: "Le rouge et le bleu s’attirent, deux couleurs identiques se repoussent : accrochez-vous aux barres, rebondissez sur les plots, atteignez l’arrivée.",
         },
         { en: "Press R to restart a level instantly.", fr: "Appuyez sur R pour recommencer un niveau tout de suite." },
+      ],
+    },
+  },
+  {
+    number: 7,
+    title: { en: "Metrics pipeline", fr: "Pipeline de données" },
+    pitch: {
+      en: "A Python job that collects numbers about my projects and the French internship market every day, and the dashboard that shows them.",
+      fr: "Un programme Python qui collecte chaque jour des chiffres sur mes projets et sur les stages en France, et le tableau de bord qui les montre.",
+    },
+    status: "live",
+    color: "tangerine",
+    tech: ["Python", "PostgreSQL", "SQL", "GitHub Actions"],
+    proof: [{ en: "27 tests in CI, on a real Postgres", fr: "27 tests en CI, sur un vrai Postgres" }],
+    live: "collected",
+    links: [
+      { label: { en: "See the dashboard", fr: "Voir le tableau de bord" }, href: "/dashboard" },
+      { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/metrics-pipeline" },
+    ],
+    demo: {
+      src: "/projects/metrics-pipeline.mp4",
+      poster: "/projects/metrics-pipeline.webp",
+      width: 720,
+      height: 372,
+      alt: {
+        en: "The dashboard’s two internship charts, read day by day",
+        fr: "Les deux graphiques des stages du tableau de bord, lus jour par jour",
+      },
+    },
+    guide: {
+      get: { en: "Open the dashboard: nothing to install.", fr: "Ouvrez le tableau de bord : rien à installer." },
+      use: [
+        {
+          en: "Point at a chart, or touch it, to read the numbers of a day.",
+          fr: "Survolez un graphique, ou touchez-le, pour lire les chiffres d’un jour.",
+        },
+        {
+          en: "Read “Why the lines are cut” before comparing two dates.",
+          fr: "Lisez « Pourquoi les courbes sont coupées » avant de comparer deux dates.",
+        },
+        {
+          en: "Open “Show the numbers” for the exact values in a table.",
+          fr: "Ouvrez « Voir les chiffres » pour les valeurs exactes dans un tableau.",
+        },
       ],
     },
   },

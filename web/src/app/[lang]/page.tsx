@@ -7,11 +7,17 @@ import { ProjectTile } from "@/components/ProjectTile";
 import { ToBottom } from "@/components/ToBottom";
 import { dictionaries, isLocale } from "@/content/i18n";
 import { projects } from "@/content/projects";
+import { liveFacts } from "@/lib/live-facts";
+import { loadMetrics } from "@/lib/metrics";
+
+// Rebuilt at most once an hour, for the numbers on the cards that update by themselves.
+export const revalidate = 3600;
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = dictionaries[lang];
+  const facts = liveFacts(await loadMetrics(), lang);
 
   return (
     <>
@@ -25,7 +31,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <p className="mt-4 max-w-[38rem] text-lg leading-relaxed">{t.projects.intro}</p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
-              <ProjectTile key={p.number} project={p} lang={lang} t={t.projects} />
+              <ProjectTile key={p.number} project={p} lang={lang} t={t.projects} live={p.live && facts[p.live]} />
             ))}
           </div>
         </section>

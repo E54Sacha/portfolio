@@ -20,6 +20,7 @@
 - **Read it in English or French:** `/en` and `/fr`, your browser's language on the first visit, and the switch is remembered.
 - **Switch to dark mode:** follows your system setting, with a toggle that is remembered and no flash of the wrong theme.
 - **Download my CV** in the page's language, and read a "How this site is built" page with the architecture and the problems I solved.
+- **See live numbers:** a [dashboard](https://portfolio-five-khaki-3lwpzpubw8.vercel.app/en/dashboard) and some project cards read the database my [metrics-pipeline](https://github.com/E54Sacha/metrics-pipeline) fills every day.
 
 ## Architecture
 
@@ -29,6 +30,7 @@ flowchart LR
   B -->|"POST /contact (JSON)"| R["Render<br/>FastAPI"]
   R -->|HTTPS API call| S["Resend"]
   S -->|email| G["My inbox"]
+  D[("Neon Postgres<br/>metrics")] -->|"read-only, at most hourly"| V
 ```
 
 The pages are built in advance and served by Vercel, so they load fast and need no server. Only the contact form needs code on a server: a FastAPI app on Render validates the message, applies the anti-spam rules (honeypot field, 5 messages per network every 10 minutes, a global cap, a lock against parallel requests) and sends it through Resend. Resend is called over HTTPS because Render's free plan blocks outgoing SMTP.
@@ -59,6 +61,8 @@ uvicorn app.main:app --reload
 
 The local site still sends the form to the deployed API (`apiUrl` in `web/src/content/site.ts`); point it to `http://localhost:8000` to use your local one. Without email settings, the API answers `503` (not configured). To send real emails, set `RESEND_API_KEY` and `CONTACT_TO`, or `SMTP_USER` and `SMTP_PASSWORD` for your own mailbox (see `api/app/mailer.py`).
 
+The dashboard needs `METRICS_DATABASE_URL` in `web/.env.local`, the read-only address of the [metrics-pipeline](https://github.com/E54Sacha/metrics-pipeline) database. Without it, the page says the numbers can't be read and the rest of the site works.
+
 **Tests and checks:**
 
 ```bash
@@ -71,11 +75,14 @@ cd web && npm run build   # type-checks and builds the static pages
 
 ```
 web/
-  src/app/[lang]/              pages for each language: home and how-its-built
+  src/app/[lang]/              pages for each language: home, dashboard and how-its-built
   src/components/              Nav, Hero, ProjectTile, About, ContactForm, ThemeToggle…
+  src/components/charts/       the dashboard's charts, drawn without a chart library
   src/content/i18n.ts          all interface text, in English and French
+  src/content/dashboard.ts     the dashboard's text, and the dates when the barometer changed
   src/content/projects.ts      the project cards (add a project here)
   src/content/site.ts          name, links, API URL, CV files
+  src/lib/metrics.ts           reads the metrics database
   src/proxy.ts                 sends "/" to /en or /fr (cookie, then browser language)
   public/                      the CVs (PDF)
 api/

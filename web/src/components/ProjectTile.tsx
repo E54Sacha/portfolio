@@ -17,11 +17,18 @@ function WithCode({ text }: { text: string }) {
   );
 }
 
-export function ProjectTile({ project, lang, t }: { project: Project; lang: Locale; t: Dictionary["projects"] }) {
+export function ProjectTile({ project, lang, t, live }: {
+  project: Project;
+  lang: Locale;
+  t: Dictionary["projects"];
+  /** The fact that updates by itself, already written out */
+  live?: string;
+}) {
   const done = project.status !== "planned";
   return (
     <article
-      className={`flex flex-col rounded-[1.75rem] p-7 ${
+      id={`project-${project.number}`}
+      className={`flex scroll-mt-6 flex-col rounded-[1.75rem] p-7 ${
         done
           ? // Finished tiles are the hero's stickers: they tilt a little when you point at them.
             `${tileBg[project.color]} text-ink transition-transform duration-300 hover:-translate-y-1 hover:-rotate-1`
@@ -63,11 +70,12 @@ export function ProjectTile({ project, lang, t }: { project: Project; lang: Loca
         />
       )}
 
-      {project.proof && (
+      {(project.proof || live) && (
         <ul className="mt-4 space-y-1 font-bold">
-          {project.proof.map((fact) => (
+          {project.proof?.map((fact) => (
             <li key={fact.en}>{fact[lang]}</li>
           ))}
+          {live && <li>{live}</li>}
         </ul>
       )}
 
