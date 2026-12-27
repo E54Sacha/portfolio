@@ -334,7 +334,7 @@ export const projects: Project[] = [
       },
       { en: "Open playtest: play it to help", fr: "Test ouvert : jouez pour aider" },
     ],
-    links: [{ label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/unity-game" }],
+    links: [{ label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/polarity-game" }],
     player: {
       src: "/games/polarity/embed.html",
       poster: "/projects/polarity.webp",
