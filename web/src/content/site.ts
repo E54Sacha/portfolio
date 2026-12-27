@@ -11,8 +11,8 @@ export const site = {
   quizUrl: "https://cs-quiz-app-delta.vercel.app",
   // The proof line under the hero headline. Update the numbers when a project ships or gains tests
   // (tests counted on 2026-12-08: toolkit 30, portfolio API 29, habit-tracker 36, Recall 44, CHIP-8 139, Puffcap 8;
-  // on 2026-12-27: metrics-pipeline 27).
-  stats: { shipped: 7, tests: 313 },
+  // on 2026-12-27: metrics-pipeline 27, realtime-whiteboard 43).
+  stats: { shipped: 8, tests: 356 },
   links: {
     github: "https://github.com/E54Sacha",
     repo: "https://github.com/E54Sacha/portfolio",

@@ -229,7 +229,6 @@ export const projects: Project[] = [
       en: "A CPU emulator that runs 1970s games in your browser, shows the processor at work as you play, and lets Claude debug it.",
       fr: "Un émulateur de processeur qui fait tourner des jeux des années 1970 dans le navigateur, montre le processeur au travail pendant la partie et se laisse déboguer par Claude.",
     },
-    featured: 4,
     status: "live",
     color: "lilac",
     tech: ["TypeScript", "Canvas", "MCP", "Vitest"],
@@ -400,6 +399,59 @@ export const projects: Project[] = [
         {
           en: "Open “Show the numbers” for the exact values in a table.",
           fr: "Ouvrez « Voir les chiffres » pour les valeurs exactes dans un tableau.",
+        },
+      ],
+    },
+  },
+  {
+    number: 8,
+    title: { en: "Realtime whiteboard", fr: "Tableau blanc en temps réel" },
+    pitch: {
+      en: "A whiteboard in the browser where several people draw, write notes and chat at the same time. One link opens it, without an account.",
+      fr: "Un tableau blanc dans le navigateur, où l’on dessine, écrit des notes et discute à plusieurs en même temps. Un lien suffit, sans compte.",
+    },
+    featured: 4,
+    status: "live",
+    color: "lilac",
+    tech: ["TypeScript", "WebSockets", "React", "Cloudflare Workers", "SQLite"],
+    proof: [
+      {
+        en: "17 ms from one person to another (median, 100 simulated users)",
+        fr: "17 ms d’une personne à l’autre (médiane, 100 utilisateurs simulés)",
+      },
+      { en: "43 tests in CI, some with two real browsers", fr: "43 tests en CI, dont certains avec deux vrais navigateurs" },
+    ],
+    links: [
+      { label: { en: "Open a board", fr: "Ouvrir un tableau" }, href: "https://realtime-whiteboard.e54sacha.workers.dev" },
+      { label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/realtime-whiteboard" },
+    ],
+    demo: {
+      src: "/projects/whiteboard.mp4",
+      poster: "/projects/whiteboard.webp",
+      width: 1080,
+      height: 468,
+      alt: {
+        en: "Two browsers on the same board: both people draw at once, then one writes on a note while the other moves it",
+        fr: "Deux navigateurs sur le même tableau : deux personnes dessinent en même temps, puis l’une écrit sur une note pendant que l’autre la déplace",
+      },
+    },
+    guide: {
+      get: {
+        en: "Open the site: nothing to install, and no account.",
+        fr: "Ouvrez le site : rien à installer, et pas de compte.",
+      },
+      use: [
+        {
+          en: "Alone? Choose “Open it twice, side by side”, draw on one half and watch the other.",
+          fr: "Seul ou seule ? Choisissez « Open it twice, side by side », dessinez d’un côté et regardez l’autre.",
+        },
+        {
+          en: "With someone: create a board, copy its link and send it. It works on a phone too.",
+          fr: "À plusieurs : créez un tableau, copiez son lien et envoyez-le. Un téléphone convient aussi.",
+        },
+        {
+          en: "Download the board as an image before you leave: it’s erased 24 hours after the last person goes.",
+          fr: "Téléchargez le tableau en image avant de partir : il est effacé 24 heures après le départ de la dernière personne.",
         },
       ],
     },
