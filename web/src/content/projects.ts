@@ -321,8 +321,8 @@ export const projects: Project[] = [
     number: 6,
     title: { en: "Polarity, a Unity game", fr: "Polarity, un jeu Unity" },
     pitch: {
-      en: "A browser game where you can’t jump: flip your magnetic colour to get pulled, pushed and launched across 5 levels, balanced with data from real players.",
-      fr: "Un jeu dans le navigateur où l’on ne peut pas sauter : changez de couleur magnétique pour être attiré, repoussé et propulsé à travers 5 niveaux, équilibrés grâce aux données de vrais joueurs.",
+      en: "A browser game where you can’t jump: flip your magnetic colour to get pulled, pushed and launched across 5 levels. Anonymous play data will help me balance them.",
+      fr: "Un jeu dans le navigateur où l’on ne peut pas sauter : changez de couleur magnétique pour être attiré, repoussé et propulsé à travers 5 niveaux. Des données de jeu anonymes m’aideront à les équilibrer.",
     },
     status: "building",
     color: "bubblegum",
@@ -332,7 +332,7 @@ export const projects: Project[] = [
         en: "20 play-mode tests replay a solution for every level",
         fr: "20 tests en jeu rejouent une solution pour chaque niveau",
       },
-      { en: "In playtest with friends", fr: "En test auprès d’amis" },
+      { en: "Open playtest: play it to help", fr: "Test ouvert : jouez pour aider" },
     ],
     links: [{ label: { en: "Code on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/E54Sacha/unity-game" }],
     player: {
